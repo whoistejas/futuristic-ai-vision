@@ -1,0 +1,310 @@
+:root {
+  --color-cyber-bg: #07070c;
+  --color-cyber-cyan: #00f0ff;
+  --color-cyber-magenta: #ff003c;
+  --color-cyber-yellow: #f3e300;
+  --color-cyber-green: #00ff66;
+  --color-cyber-blue: #0066ff;
+  --color-cyber-gray: #12121e;
+  --color-cyber-border: rgba(0, 240, 255, 0.15);
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-hud: 'Orbitron', sans-serif;
+  --font-sans: 'Rajdhani', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: var(--color-cyber-bg);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Cyberpunk Glassmorphic Panels */
+.cyber-panel {
+  background: rgba(10, 10, 18, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-cyber-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5),
+              inset 0 0 12px rgba(0, 240, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-cyber-cyan), transparent);
+  animation: scanning-line 3s infinite linear;
+}
+
+.cyber-panel-neon {
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.15),
+              inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+
+.cyber-panel-magenta {
+  border-color: rgba(255, 0, 60, 0.4);
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.15),
+              inset 0 0 10px rgba(255, 0, 60, 0.05);
+}
+
+.cyber-panel-green {
+  border-color: rgba(0, 255, 102, 0.4);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.15),
+              inset 0 0 10px rgba(0, 255, 102, 0.05);
+}
+
+.cyber-panel-yellow {
+  border-color: rgba(243, 227, 0, 0.4);
+  box-shadow: 0 0 15px rgba(243, 227, 0, 0.15),
+              inset 0 0 10px rgba(243, 227, 0, 0.05);
+}
+
+/* Interactive Futuristic Buttons */
+.cyber-button {
+  background: rgba(18, 18, 30, 0.8);
+  border: 1px solid var(--color-cyber-cyan);
+  color: var(--color-cyber-cyan);
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  padding: 0.5rem 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cyber-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.2), transparent);
+  transition: all 0.4s ease;
+}
+
+.cyber-button:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 4px var(--color-cyber-cyan);
+}
+
+.cyber-button:hover::after {
+  left: 100%;
+}
+
+.cyber-button:active {
+  transform: scale(0.97);
+}
+
+.cyber-button.active {
+  background: var(--color-cyber-cyan);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 15px var(--color-cyber-cyan);
+}
+
+/* Secondary Cyber Buttons */
+.cyber-button-magenta {
+  border-color: var(--color-cyber-magenta);
+  color: var(--color-cyber-magenta);
+}
+.cyber-button-magenta:hover {
+  background: rgba(255, 0, 60, 0.1);
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+  text-shadow: 0 0 4px var(--color-cyber-magenta);
+}
+.cyber-button-magenta.active {
+  background: var(--color-cyber-magenta);
+  color: #fff;
+  box-shadow: 0 0 15px var(--color-cyber-magenta);
+}
+
+.cyber-button-green {
+  border-color: var(--color-cyber-green);
+  color: var(--color-cyber-green);
+}
+.cyber-button-green:hover {
+  background: rgba(0, 255, 102, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
+  text-shadow: 0 0 4px var(--color-cyber-green);
+}
+.cyber-button-green.active {
+  background: var(--color-cyber-green);
+  color: #000;
+  box-shadow: 0 0 15px var(--color-cyber-green);
+}
+
+.cyber-button-yellow {
+  border-color: var(--color-cyber-yellow);
+  color: var(--color-cyber-yellow);
+}
+.cyber-button-yellow:hover {
+  background: rgba(243, 227, 0, 0.1);
+  box-shadow: 0 0 15px rgba(243, 227, 0, 0.3);
+  text-shadow: 0 0 4px var(--color-cyber-yellow);
+}
+.cyber-button-yellow.active {
+  background: var(--color-cyber-yellow);
+  color: #000;
+  box-shadow: 0 0 15px var(--color-cyber-yellow);
+}
+
+/* Scanline Effect Overlay */
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Cyber Terminal Font Styling */
+.cyber-mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.cyber-hud {
+  font-family: var(--font-hud);
+}
+
+/* Glowing Neon Text and Badges */
+.neon-text-cyan {
+  color: var(--color-cyber-cyan);
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.6);
+}
+.neon-text-magenta {
+  color: var(--color-cyber-magenta);
+  text-shadow: 0 0 6px rgba(255, 0, 60, 0.6);
+}
+.neon-text-yellow {
+  color: var(--color-cyber-yellow);
+  text-shadow: 0 0 6px rgba(243, 227, 0, 0.6);
+}
+.neon-text-green {
+  color: var(--color-cyber-green);
+  text-shadow: 0 0 6px rgba(0, 255, 102, 0.6);
+}
+
+.neon-border-cyan {
+  border-color: var(--color-cyber-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+}
+.neon-border-magenta {
+  border-color: var(--color-cyber-magenta);
+  box-shadow: 0 0 8px rgba(255, 0, 60, 0.2);
+}
+
+/* Futuristic Scan Sweeping Animation */
+@keyframes scanning-line {
+  0% {
+    left: -50%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+/* Holo Screen Glitch effects */
+.holo-glitch {
+  position: relative;
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(1deg); }
+  40% { transform: skew(-0.5deg); }
+  60% { transform: skew(0deg); }
+  80% { transform: skew(1.5deg); }
+  100% { transform: skew(-1deg); }
+}
+
+/* High-tech Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 18, 0.9);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-cyan);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-magenta);
+}
+
+/* Loading Ticker Animation */
+.loading-ticker::after {
+  content: '...';
+  display: inline-block;
+  width: 0em;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: loading-steps 1.5s infinite steps(4);
+}
+
+@keyframes loading-steps {
+  to {
+    width: 1.25em;
+  }
+}
+
+/* CRT Screen Flickering Background */
+.crt-flicker {
+  animation: crt-flicker-anim 0.15s infinite;
+}
+
+@keyframes crt-flicker-anim {
+  0% { opacity: 0.99; }
+  50% { opacity: 0.97; }
+  100% { opacity: 0.99; }
+}
+
+/* Security Intrusion Screen Pulse */
+.alarm-pulse {
+  animation: alarm-pulse-anim 1s infinite alternate;
+}
+
+@keyframes alarm-pulse-anim {
+  0% {
+    box-shadow: inset 0 0 20px rgba(255, 0, 60, 0.2);
+  }
+  100% {
+    box-shadow: inset 0 0 50px rgba(255, 0, 60, 0.7);
+    background-color: rgba(255, 0, 60, 0.05);
+  }
+}
